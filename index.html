@@ -42,6 +42,11 @@
       line-height: 1.7;
     }
 
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
     /* 導覽列 */
     header {
       position: sticky;
@@ -94,17 +99,44 @@
       }
     }
 
-    /* 主視覺 Hero */
+    /* 主視覺 Hero（含圖片 01） */
     .hero {
       background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
       color: white;
-      padding: 5.5rem 1.5rem;
-      text-align: center;
+      padding: 4.5rem 1.5rem;
     }
 
-    .hero-content {
-      max-width: 800px;
+    .hero-inner {
+      max-width: 1140px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-btns {
+        justify-content: center;
+      }
+    }
+
+    .hero-image-box {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border: 4px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-image-box img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
     }
 
     .badge {
@@ -118,22 +150,21 @@
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-size: clamp(2rem, 4.5vw, 3rem);
       font-weight: 900;
       line-height: 1.25;
       margin-bottom: 1.25rem;
     }
 
     .hero p {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       opacity: 0.92;
-      margin-bottom: 2.25rem;
+      margin-bottom: 2rem;
     }
 
     .hero-btns {
       display: flex;
       gap: 1rem;
-      justify-content: center;
       flex-wrap: wrap;
     }
 
@@ -210,16 +241,29 @@
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
       transition: transform 0.2s;
+      overflow: hidden;
     }
 
     .card:hover {
       transform: translateY(-4px);
     }
 
-    .card-icon {
-      font-size: 2.25rem;
-      margin-bottom: 1rem;
-      display: inline-block;
+    /* 帶頂部圖片的卡片（圖片 02-04） */
+    .card-with-img {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background-color: #e2e8f0;
+    }
+
+    .card-body {
+      padding: 1.75rem;
     }
 
     .card h3 {
@@ -432,23 +476,50 @@
       color: var(--danger);
     }
 
-    /* 情境建議手風琴 / 列表 */
+    /* 情境建議卡片（含圖片 05-07） */
     .tips-list {
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.5rem;
     }
 
     .tip-card {
       background: white;
       border-radius: var(--radius);
-      padding: 1.75rem 2rem;
+      padding: 1.75rem;
       border-left: 6px solid var(--primary);
       box-shadow: var(--shadow);
+      display: flex;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .tip-img {
+      width: 240px;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background-color: #e2e8f0;
+    }
+
+    .tip-content {
+      flex: 1;
+    }
+
+    @media (max-width: 768px) {
+      .tip-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .tip-img {
+        width: 100%;
+        height: 200px;
+      }
     }
 
     .tip-card h3 {
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.75rem;
       font-size: 1.2rem;
     }
 
@@ -458,7 +529,7 @@
     }
 
     .tip-card li {
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
     }
 
     /* Footer */
@@ -497,40 +568,51 @@
     </div>
   </header>
 
-  <!-- 主視覺區 -->
+  <!-- 主視覺區 (含圖片 01) -->
   <section class="hero" style="max-width: 100%; margin: 0;">
-    <div class="hero-content">
-      <span class="badge">🎓 寫給想要歐趴、玩社團又不想爆肝的你</span>
-      <h1>告別死線焦慮！<br>掌握你的大學黃金時間</h1>
-      <p>大學擁有比高中多出許多的自由時間，但也伴隨著報告、期中考、社團與打工的雙重夾擊。學會聰明分配精力，你也能兼顧學業與理想的大學生活。</p>
-      <div class="hero-btns">
-        <a href="#tools" class="btn btn-white">立即使用互動工具 🛠️</a>
-        <a href="#methods" class="btn btn-outline">學習時間管理法則</a>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="badge">🎓 寫給想要歐趴、玩社團又不想爆肝的你</span>
+        <h1>告別死線焦慮！<br>掌握你的大學黃金時間</h1>
+        <p>大學擁有比高中多出許多的自由時間，但也伴隨著報告、期中考、社團與打工的雙重夾擊。學會聰明分配精力，你也能兼顧學業與理想的大學生活。</p>
+        <div class="hero-btns">
+          <a href="#tools" class="btn btn-white">立即使用互動工具 🛠️</a>
+          <a href="#methods" class="btn btn-outline">學習時間管理法則</a>
+        </div>
+      </div>
+      <div class="hero-image-box">
+        <img src="images/01.jpg" alt="大學生高效時間管理主視覺">
       </div>
     </div>
   </section>
 
-  <!-- 痛點區 -->
+  <!-- 痛點區 (含圖片 02、03、04) -->
   <section id="pain-points">
     <div class="section-header">
       <h2>為什麼大學生總是覺得時間不夠？</h2>
       <p>問題往往不是「時間太少」，而是「沒有明確的邊界與優先順序」。</p>
     </div>
     <div class="grid-3">
-      <div class="card">
-        <span class="card-icon">📱</span>
-        <h3>空堂的碎片時間黑洞</h3>
-        <p>兩堂課中間的兩小時空堂，本來可以寫完一份預習報告，卻在滑 Reels 與短影音中不知不覺流逝。</p>
+      <div class="card card-with-img">
+        <img src="images/02.jpg" alt="空堂滑手機浪費時間" class="card-img">
+        <div class="card-body">
+          <h3>📱 空堂的碎片時間黑洞</h3>
+          <p>兩堂課中間的兩小時空堂，本來可以寫完一份預習報告，卻在滑 Reels 與短影音中不知不覺流逝。</p>
+        </div>
       </div>
-      <div class="card">
-        <span class="card-icon">🔥</span>
-        <h3>死線（DDL）前才開始衝刺</h3>
-        <p>以為還有一週才交報告，結果拖到前一天晚上才開工，熬夜趕工不僅品質下降，隔天早八直接陣亡。</p>
+      <div class="card card-with-img">
+        <img src="images/03.jpg" alt="死線前熬夜趕報告" class="card-img">
+        <div class="card-body">
+          <h3>🔥 死線（DDL）前才開始衝刺</h3>
+          <p>以為還有一週才交報告，結果拖到前一天晚上才開工，熬夜趕工不僅品質下降，隔天早八直接陣亡。</p>
+        </div>
       </div>
-      <div class="card">
-        <span class="card-icon">⚖️</span>
-        <h3>什麼都想參加卻分身乏術</h3>
-        <p>系學會、社團、打工、修輔系加上社交聚餐，沒有學會「說不」，導致每件事都只能做到 60 分。</p>
+      <div class="card card-with-img">
+        <img src="images/04.jpg" alt="社團打工學業分身乏術" class="card-img">
+        <div class="card-body">
+          <h3>⚖️ 什麼都想參加卻分身乏術</h3>
+          <p>系學會、社團、打工、修輔系加上社交聚餐，沒有學會「說不」，導致每件事都只能做到 60 分。</p>
+        </div>
       </div>
     </div>
   </section>
@@ -538,7 +620,7 @@
   <!-- 四大核心方法 -->
   <section id="methods">
     <div class="section-header">
-      <h2>四大實證有效的时间管理法則</h2>
+      <h2>四大實證有效的時間管理法則</h2>
       <p>不用一次全用，挑選最適合你性格的一到兩種開始實踐吧！</p>
     </div>
     <div class="grid-2">
@@ -630,36 +712,45 @@
     </div>
   </section>
 
-  <!-- 情境攻略 -->
+  <!-- 情境攻略 (含圖片 05、06、07) -->
   <section id="scenarios">
     <div class="section-header">
-      <h2>大學四大高壓情境實戰攻略</h2>
+      <h2>大學三大高壓情境實戰攻略</h2>
       <p>針對台灣大學生最容易崩潰的時刻，提供立即可用的拆解步驟。</p>
     </div>
     <div class="tips-list">
       <div class="tip-card">
-        <h3>📚 期中 / 期末考週：把「考前三天」變成「考前兩週」</h3>
-        <ul>
-          <li><strong>考前 14 天：</strong>盤點所有考科與範圍，估算每科需要的頁數或章節數。</li>
-          <li><strong>逆推法規劃：</strong>假設一科有 6 章，每天只要讀 1 章，留考前兩天刷考古題，完全不用熬夜。</li>
-          <li><strong>切換環境：</strong>容易在宿舍滑手機？強制自己去圖書館、K書中心或咖啡廳，利用環境暗示進入學習狀態。</li>
-        </ul>
+        <img src="images/05.jpg" alt="期中期末考讀書規劃" class="tip-img">
+        <div class="tip-content">
+          <h3>📚 期中 / 期末考週：把「考前三天」變成「考前兩週」</h3>
+          <ul>
+            <li><strong>考前 14 天：</strong>盤點所有考科與範圍，估算每科需要的頁數或章節數。</li>
+            <li><strong>逆推法規劃：</strong>假設一科有 6 章，每天只要讀 1 章，留考前兩天刷考古題，完全不用熬夜。</li>
+            <li><strong>切換環境：</strong>容易在宿舍滑手機？強制自己去圖書館、K書中心或咖啡廳，利用環境暗示進入學習狀態。</li>
+          </ul>
+        </div>
       </div>
 
       <div class="tip-card" style="border-left-color: var(--secondary);">
-        <h3>👥 分組報告：如何避免變成「一個人做整份簡報」？</h3>
-        <ul>
-          <li><strong>第一次開會就訂下內部死線：</strong>永遠把組內繳交期限設定在「老師規定日期的前 3 天」，預留統整與應付雷隊友的緩衝時間。</li>
-          <li><strong>明確分工與紀錄：</strong>使用 Notion 或 Google Docs 記錄誰負責哪一部分、何時要交，避免口頭約定產生模糊空間。</li>
-        </ul>
+        <img src="images/06.jpg" alt="大學分組報告討論" class="tip-img">
+        <div class="tip-content">
+          <h3>👥 分組報告：如何避免變成「一個人做整份簡報」？</h3>
+          <ul>
+            <li><strong>第一次開會就訂下內部死線：</strong>永遠把組內繳交期限設定在「老師規定日期的前 3 天」，預留統整與應付雷隊友的緩衝時間。</li>
+            <li><strong>明確分工與紀錄：</strong>使用 Notion 或 Google Docs 記錄誰負責哪一部分、何時要交，避免口頭約定產生模糊空間。</li>
+          </ul>
+        </div>
       </div>
 
       <div class="tip-card" style="border-left-color: var(--accent);">
-        <h3>💤 睡眠與精力管理：別用健康換取無效的熬夜</h3>
-        <ul>
-          <li><strong>固定起床時間比早睡更重要：</strong>盡量維持作息波動不超過 1.5 小時，減少「社交時差」帶來的整天昏沉。</li>
-          <li><strong>午休 20 分鐘充電：</strong>下午沒精神時小睡 15～20 分鐘（不要超過 30 分鐘以免進入深層睡眠），能換來整個下午的高效專注。</li>
-        </ul>
+        <img src="images/07.jpg" alt="充足睡眠與精力恢復" class="tip-img">
+        <div class="tip-content">
+          <h3>💤 睡眠與精力管理：別用健康換取無效的熬夜</h3>
+          <ul>
+            <li><strong>固定起床時間比早睡更重要：</strong>盡量維持作息波動不超過 1.5 小時，減少「社交時差」帶來的整天昏沉。</li>
+            <li><strong>午休 20 分鐘充電：</strong>下午沒精神時小睡 15～20 分鐘（不要超過 30 分鐘以免進入深層睡眠），能換來整個下午的高效專注。</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -674,7 +765,7 @@
   <script>
     /* ========= 1. 番茄鐘邏輯 ========= */
     let timerInterval = null;
-    let currentMode = 'focus'; // 'focus' or 'break'
+    let currentMode = 'focus';
     let timeLeft = 25 * 60;
     let isRunning = false;
     let completedPomodoros = parseInt(localStorage.getItem('completedPomodoros') || '0');
@@ -715,9 +806,7 @@
         gain.connect(ctx.destination);
         osc.start();
         osc.stop(ctx.currentTime + 0.4);
-      } catch (e) {
-        // 忽略瀏覽器音效限制
-      }
+      } catch (e) {}
     }
 
     function toggleTimer() {
@@ -842,7 +931,6 @@
       renderTasks();
     }
 
-    // 初始化渲染
     renderTasks();
   </script>
 </body>
